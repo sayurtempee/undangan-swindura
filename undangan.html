@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+   <script>
+      // Force user to open index.html first if they access undangan.html directly
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('open') !== 'true') {
+         window.location.href = 'index.html';
+      }
+   </script>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Tasyakuran - Angkatan 5</title>
+
+   <!-- Open Graph / WhatsApp Preview Meta Tags -->
+   <meta property="og:title" content="Tasyakuran - Angkatan 5">
+   <meta property="og:description" content="Undangan resmi acara Tasyakuran Angkatan 5.">
+   <meta property="og:image" itemprop="image" content="https://tasyakuran.hilmializa.my.id/assets/images/sewindura.jpg">
+   <meta property="og:image:secure_url" content="https://tasyakuran.hilmializa.my.id/assets/images/sewindura.jpg">
+   <meta property="og:image:type" content="image/jpeg">
+   <meta property="og:image:width" content="1200">
+   <meta property="og:image:height" content="630">
+   <meta property="og:url" content="https://tasyakuran.hilmializa.my.id/undangan.html">
+   <meta property="og:type" content="website">
+   <!-- Twitter / Additional -->
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="twitter:title" content="Tasyakuran - Angkatan 5">
+   <meta name="twitter:description" content="Undangan resmi acara Tasyakuran Angkatan 5.">
+   <meta name="twitter:image" content="https://tasyakuran.hilmializa.my.id/assets/images/sewindura.jpg">
+   <link rel="icon" type="image/svg+xml"
+      href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%235c845c'%3E%3Cpath d='M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 16l5-2.73v3.72z'/%3E%3C/svg%3E">
+   <script src="https://cdn.tailwindcss.com"></script>
+   <script>
+      tailwind.config = {
+         theme: {
+            extend: {
+               colors: {
+                  sage: {
+                     50: '#f4f6f4',
+                     100: '#e4ebe4',
+                     200: '#cbd9cb',
+                     300: '#a6c0a6',
+                     400: '#7da17d',
+                     500: '#5c845c',
+                     600: '#456745',
+                     700: '#385338',
+                     800: '#2e432e',
+                     900: '#263726',
+                  }
+               },
+               screens: {
+                  'sm': '360px',
+                  'md': '768px',
+                  'lg': '1024px',
+                  'xl': '1366px',
+                  '2xl': '1920px',
+               }
+            }
+         }
+      }
+   </script>
+   <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet">
+   <style>
+      html,
+      body {
+         max-width: 100%;
+         overflow-x: hidden;
+      }
+
+      body {
+         font-family: 'Plus Jakarta Sans', sans-serif;
+         background-image:
+            linear-gradient(to bottom, rgba(248, 250, 252, 0.45), rgba(239, 246, 255, 0.55)),
+            url('assets/images/home_screen.jpg');
+         background-size: cover;
+         background-position: center;
+         background-repeat: no-repeat;
+         background-attachment: fixed;
+         color: #1e293b;
+      }
+
+      .font-serif-custom {
+         font-family: 'Playfair Display', serif;
+      }
+
+      .glass-card {
+         background: rgba(255, 255, 255, 0.45);
+         backdrop-filter: blur(20px);
+         -webkit-backdrop-filter: blur(20px);
+         border: 1px solid rgba(255, 255, 255, 0.7);
+         box-shadow: 0 10px 40px rgba(15, 23, 42, 0.04);
+      }
+
+      .glass-nav {
+         background: rgba(248, 250, 252, 0.85);
+         backdrop-filter: blur(12px);
+         -webkit-backdrop-filter: blur(12px);
+         border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      }
+
+      .sage-gradient-text {
+         background: linear-gradient(to right, #456745, #5c845c, #7da17d);
+         -webkit-background-clip: text;
+         -webkit-text-fill-color: transparent;
+      }
+
+      .sage-border {
+         border-color: rgba(92, 132, 92, 0.2);
+      }
+
+      .sage-bg-hover:hover {
+         background: linear-gradient(to right, #5c845c, #456745);
+      }
+
+      .glow-sage {
+         box-shadow: 0 0 25px rgba(92, 132, 92, 0.15);
+      }
+
+      /* Music floating disk spin */
+      @keyframes spin-slow {
+         from {
+            transform: rotate(0deg);
+         }
+
+         to {
+            transform: rotate(360deg);
+         }
+      }
+
+      .animate-spin-slow {
+         animation: spin-slow 8s linear infinite;
+      }
+
+      .paused {
+         animation-play-state: paused;
+      }
+
+      /* Twinkling Stars Effect */
+      @keyframes twinkle {
+
+         0%,
+         100% {
+            opacity: 0.1;
+            transform: scale(0.5);
+         }
+
+         50% {
+            opacity: 0.8;
+            transform: scale(1.2);
+         }
+      }
+
+      .star {
+         position: absolute;
+         background-color: #fde047;
+         /* Warm gold/yellow for Tasyakuran vibe */
+         border-radius: 50%;
+         box-shadow: 0 0 6px 1px rgba(253, 224, 71, 0.4);
+         animation: twinkle infinite ease-in-out;
+      }
+   </style>
+</head>
+
+<body class="relative min-h-screen overflow-hidden">
+   <!-- ENTRY CURTAIN FOR SEAMLESS TRANSITION -->
+   <div id="entry-curtain"
+      style="position: fixed; inset: 0; background-color: #f8fafc; z-index: 999999; transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1); transform: translateY(0);">
+   </div>
+
+   <!-- STARS CONTAINER -->
+   <div id="stars-container" class="fixed inset-0 z-0 pointer-events-none overflow-hidden"></div>
+
+   <!-- COVER OVERLAY (AUTOPLAY BYPASS & PREMIUM REVEAL EFFECT) -->
+   <div id="invitation-cover"
+      class="fixed inset-0 z-[100] flex flex-col items-center justify-start sm:justify-center bg-slate-50 p-6 text-center transition-all duration-1000 ease-in-out overflow-y-auto">
+      <!-- Background decorative blobs inside cover -->
+      <div class="absolute top-0 left-0 w-96 h-96 bg-sage-100/50 rounded-full blur-[100px] pointer-events-none"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 bg-sage-100/40 rounded-full blur-[100px] pointer-events-none">
+      </div>
+
+      <div class="max-w-md w-full flex flex-col items-center space-y-6 md:space-y-8 z-10 animate-fade-up py-8 my-auto">
+         <div class="space-y-3 mt-10">
+            <h1 class="font-serif-custom text-2xl md:text-3xl font-light tracking-wider uppercase text-slate-500">
+               Undangan Resmi</h1>
+            <h2
+               class="font-serif-custom text-3xl md:text-4xl font-bold text-sage-600 drop-shadow-[0_2px_10px_rgba(92,132,92,0.1)]">
+               Tasyakuran</h2>
+         </div>
+
+         <!-- Recipient Box -->
+         <div class="glass-card w-full rounded-3xl p-6 md:p-8 border border-white/60 shadow-xl space-y-2">
+            <p class="text-xs uppercase tracking-[0.2em] text-slate-400 font-semibold">Kepada Yth. Tamu Undangan</p>
+            <h3 class="text-xl font-bold sage-gradient-text font-serif-custom">Orang Tua / Wali Murid</h3>
+            <p class="text-xs text-slate-500">Angkatan V (Kelima)</p>
+         </div>
+
+         <!-- CTA button to open & start music -->
+         <button id="open-invitation-btn"
+            class="group relative inline-flex items-center justify-center px-10 py-4 font-semibold text-white transition-all duration-300 bg-sage-600 rounded-full hover:bg-sage-500 shadow-[0_4px_20px_rgba(92,132,92,0.2)] hover:shadow-[0_6px_25px_rgba(92,132,92,0.35)] hover:-translate-y-0.5 border border-sage-400/20 overflow-hidden">
+            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+               xmlns="http://www.w3.org/2000/svg">
+               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 19v-8.93a2 2 0 01.89-1.664l8-5.333a2 2 0 012.22 0l8 5.333A2 2 0 0121 10.07V19M3 19a2 2 0 002 2h14a2 2 0 002-2M3 19l6.75-4.5M21 19l-6.75-4.5M3 10l6.75 4.5M21 10l-6.75 4.5m0 0l-2.25-1.5a2 2 0 00-2.22 0l-2.25 1.5">
+               </path>
+            </svg>
+            <span class="tracking-wider uppercase text-xs">Buka Undangan</span>
+         </button>
+      </div>
+   </div>
+
+   <!-- Ambient background shapes -->
+   <div class="absolute top-10 left-10 w-72 h-72 bg-sage-100/40 rounded-full blur-[100px] pointer-events-none"></div>
+   <div class="absolute top-[40%] right-10 w-96 h-96 bg-sage-200/30 rounded-full blur-[120px] pointer-events-none">
+   </div>
+   <div class="absolute bottom-20 left-[20%] w-80 h-80 bg-sage-100/30 rounded-full blur-[110px] pointer-events-none">
+   </div>
+
+   <!-- Floating Music Control -->
+   <div class="fixed bottom-6 right-6 z-50">
+      <button id="music-btn"
+         class="w-14 h-14 rounded-full bg-sage-600 hover:bg-sage-500 flex items-center justify-center shadow-lg transition-all duration-300 hover:scale-105 border border-sage-400/20 relative group">
+         <!-- Spinning record indicator -->
+         <div id="music-disk"
+            class="absolute inset-1 rounded-full border-2 border-sage-100/20 bg-slate-900 flex items-center justify-center animate-spin-slow paused">
+            <!-- CD groove details -->
+            <div class="w-8 h-8 rounded-full border border-white/20 bg-slate-800 flex items-center justify-center">
+               <div class="w-3 h-3 rounded-full bg-sage-500"></div>
+            </div>
+         </div>
+         <!-- Play/Pause Icon -->
+         <span id="music-icon" class="relative z-10 text-white pointer-events-none">
+            <!-- Play icon standard path -->
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+               <path fill-rule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z"
+                  clip-rule="evenodd"></path>
+            </svg>
+         </span>
+         <!-- Tooltip -->
+         <span
+            class="absolute right-16 top-1/2 -translate-y-1/2 bg-white text-slate-800 text-xs py-1.5 px-3 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none whitespace-nowrap shadow-md border border-slate-200">Musik
+            Latar</span>
+      </button>
+      <audio id="bg-music" src="assets/music/sheila_on_7.mp3" loop preload="auto"></audio>
+   </div>
+
+   <!-- Main Layout -->
+   <main class="max-w-4xl mx-auto px-4 py-8 md:py-16 space-y-16 md:space-y-24">
+      <!-- KATA PENGANTAR SECTION -->
+      <section
+         class="glass-card rounded-3xl p-6 md:p-12 text-center relative overflow-hidden transition-all duration-500 hover:shadow-2xl hover:bg-white/60">
+         <!-- Top Elegant Border ornament -->
+         <div class="w-24 h-1 bg-gradient-to-r from-transparent via-sage-500 to-transparent mx-auto mb-8"></div>
+
+         <div
+            class="mb-8 font-serif-custom text-3xl md:text-5xl lg:text-6xl text-sage-600 leading-relaxed drop-shadow-sm font-semibold tracking-wider">
+            بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم
+         </div>
+
+         <h1 class="mb-8 font-serif-custom text-xl md:text-3xl lg:text-4xl font-bold tracking-wide mb-2 text-slate-800">
+            Tasyakuran - Angkatan 5
+         </h1>
+
+         <div class="mb-8 w-full max-w-lg mx-auto rounded-2xl overflow-hidden shadow-md border border-white/40">
+            <img src="assets/images/sewindura.jpg" alt="Sewindura"
+               class="w-full h-auto object-cover hover:scale-105 transition-transform duration-700">
+         </div>
+
+         <p class="text-slate-600 leading-relaxed text-sm md:text-base max-w-2xl mx-auto font-normal space-y-4">
+            Dengan penuh rasa syukur dan bangga, kami mengundang <span class="font-semibold text-slate-800">Tamu
+               Undangan Tercinta</span> untuk menghadiri acara <strong class="font-bold text-sage-600">Tasyakuran -
+               Angkatan 5</strong> sebagai bentuk penghormatan atas perjalanan,
+            perjuangan, dan pencapaian para siswa selama menempuh pendidikan di sekolah ini.
+         </p>
+
+         <p class="text-slate-600 leading-relaxed text-sm md:text-base max-w-2xl mx-auto font-normal mt-4">
+            Acara ini menjadi langkah awal bagi para siswa/i untuk melangkah menuju masa depan, <span
+               class="font-medium text-slate-800">terus berkarya, berinovasi, dan menggapai cita-cita</span>. Semoga
+            kebersamaan dalam momen ini menghadirkan kenangan indah, kebanggaan, serta harapan bagi lahirnya generasi
+            muda yang <em class="font-semibold text-sage-600 not-italic">kreatif, unggul, dan berkarakter</em>.
+         </p>
+
+         <!-- Bottom ornament -->
+         <div class="w-24 h-1 bg-gradient-to-r from-transparent via-sage-500 to-transparent mx-auto mt-8"></div>
+      </section>
+
+      <!-- COUNTDOWN SECTION -->
+      <section class="space-y-8">
+         <div class="text-center">
+            <h2 class="font-serif-custom text-2xl md:text-3xl font-bold mb-2 text-slate-800">Menghitung Hari</h2>
+            <p class="text-slate-500 text-sm">Menuju puncak acara tasyakuran angkatan ke-5</p>
+         </div>
+
+         <!-- Countdown Grid -->
+         <div class="grid grid-cols-4 gap-2 md:gap-6 max-w-lg mx-auto" id="countdown-container">
+            <div class="glass-card rounded-2xl p-2 md:p-5 text-center">
+               <span class="block text-xl md:text-4xl font-bold text-sage-600 font-serif-custom" id="days">00</span>
+               <span
+                  class="text-[8px] md:text-xs uppercase tracking-wider text-slate-500 mt-1 block font-semibold">Hari</span>
+            </div>
+            <div class="glass-card rounded-2xl p-2 md:p-5 text-center">
+               <span class="block text-xl md:text-4xl font-bold text-sage-600 font-serif-custom" id="hours">00</span>
+               <span
+                  class="text-[8px] md:text-xs uppercase tracking-wider text-slate-500 mt-1 block font-semibold">Jam</span>
+            </div>
+            <div class="glass-card rounded-2xl p-2 md:p-5 text-center">
+               <span class="block text-xl md:text-4xl font-bold text-sage-600 font-serif-custom" id="minutes">00</span>
+               <span
+                  class="text-[8px] md:text-xs uppercase tracking-wider text-slate-500 mt-1 block font-semibold">Menit</span>
+            </div>
+            <div class="glass-card rounded-2xl p-2 md:p-5 text-center">
+               <span class="block text-xl md:text-4xl font-bold text-sage-600 font-serif-custom" id="seconds">00</span>
+               <span
+                  class="text-[8px] md:text-xs uppercase tracking-wider text-slate-500 mt-1 block font-semibold">Detik</span>
+            </div>
+         </div>
+
+         <!-- Info Details Grid -->
+         <div class="grid md:grid-cols-2 gap-6">
+            <!-- Waktu & Tempat -->
+            <div
+               class="glass-card rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6 hover:border-sage-500/40 transition-all duration-300">
+               <div>
+                  <div class="inline-flex p-3 bg-sage-50 border border-sage-100 text-sage-600 rounded-2xl mb-4">
+                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                           d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                        </path>
+                     </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-2 font-serif-custom text-sage-600">Waktu Pelaksanaan</h3>
+                  <div class="space-y-2 text-slate-700">
+                     <p class="font-bold text-lg text-slate-800">Sabtu, 23 Mei 2026</p>
+                     <p class="text-sm text-slate-500 font-semibold">Pukul 06.30 WIB - Selesai</p>
+                  </div>
+               </div>
+
+               <div class="border-t border-slate-200/60 pt-4">
+                  <h4 class="text-xs uppercase tracking-wider text-slate-500 mb-2 font-bold">Dresscode Acara</h4>
+                  <ul class="space-y-2 text-sm text-slate-600">
+                     <li class="flex items-start">
+                        <span class="text-sage-600 mr-2 font-bold">•</span>
+                        <span><strong>Laki-laki:</strong> Batik Lengan Panjang, Celana Bahan Gelap</span>
+                     </li>
+                     <li class="flex items-start">
+                        <span class="text-sage-600 mr-2 font-bold">•</span>
+                        <span><strong>Perempuan:</strong> Kebaya Modern / Busana Nasional Muslimah</span>
+                     </li>
+                     <li class="flex items-start">
+                        <span class="text-sage-600 mr-2 font-bold">•</span>
+                        <span><strong>Orang Tua Murid:</strong> Batik / Pakaian Formal Sopan</span>
+                     </li>
+                  </ul>
+               </div>
+            </div>
+
+            <!-- Notes Penting -->
+            <div
+               class="glass-card rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6 hover:border-sage-500/40 transition-all duration-300">
+               <div>
+                  <div class="inline-flex p-3 bg-sage-50 border border-sage-100 text-sage-600 rounded-2xl mb-4">
+                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                           d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                        </path>
+                     </svg>
+                  </div>
+                  <h3 class="text-xl font-bold mb-2 font-serif-custom text-sage-600">Catatan Penting</h3>
+                  <p class="text-slate-500 text-sm mb-4 font-semibold">Harap diperhatikan demi kenyamanan bersama:</p>
+               </div>
+
+               <div class="space-y-3 text-sm text-slate-600">
+                  <div class="flex items-start gap-3 bg-white/40 p-3 rounded-xl border border-sage-100 shadow-sm">
+                     <div class="text-sage-600 mt-0.5"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path fill-rule="evenodd"
+                              d="M6.267 3.455a.75.75 0 00-.708.522L4.047 8.5H3a1 1 0 000 2h1.5l1.5-4.5h5.5l1.5 4.5H15a1 1 0 100-2h-1.047l-1.512-4.523a.75.75 0 00-.708-.522H6.267zM1 12a1 1 0 011-1h16a1 1 0 110 2H2a1 1 0 01-1-1z"
+                              clip-rule="evenodd"></path>
+                        </svg></div>
+                     <div><strong>Snack Siswa:</strong> 1 Siswa berhak mendapatkan 2 Box Snack + 2 Botol Air Mineral.
+                     </div>
+                  </div>
+                  <div class="flex items-start gap-3 bg-white/40 p-3 rounded-xl border border-sage-100 shadow-sm">
+                     <div class="text-sage-600 mt-0.5"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path fill-rule="evenodd"
+                              d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2H4zm3 2a1 1 0 100 2h6a1 1 0 100-2H7zm-3 4a1 1 0 100 2h12a1 1 0 100-2H4z"
+                              clip-rule="evenodd"></path>
+                        </svg></div>
+                     <div><strong>Photobooth Berbayar:</strong> Tersedia area photobooth eksklusif dan spot foto menarik
+                        untuk mengabadikan kenangan.</div>
+                  </div>
+                  <div class="flex items-start gap-3 bg-white/40 p-3 rounded-xl border border-sage-100 shadow-sm">
+                     <div class="text-sage-600 mt-0.5"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path fill-rule="evenodd"
+                              d="M10 2a8 8 0 100 16 8 8 0 000-16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                              clip-rule="evenodd"></path>
+                        </svg></div>
+                     <div><strong>Himbauan Sarapan:</strong> Sangat dihimbau untuk sarapan terlebih dahulu di rumah
+                        sebelum mengikuti jalannya acara.</div>
+                  </div>
+                  <div class="flex items-start gap-3 bg-white/40 p-3 rounded-xl border border-sage-100 shadow-sm">
+                     <div class="text-sage-600 mt-0.5"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"
+                           xmlns="http://www.w3.org/2000/svg">
+                           <path fill-rule="evenodd"
+                              d="M12.395 2.553a1 1 0 00-1.45-.385c-.345.23-.614.558-.822.88-.214.33-.403.713-.57 1.116-.334.804-.614 1.768-.84 2.734a31.365 31.365 0 00-.513 3.23c-.295.013-.586.035-.873.063a1 1 0 00-.25 1.984c.366.046.733.075 1.102.087-.008.204-.012.408-.012.613 0 .856.07 1.69.202 2.5a1 1 0 101.974-.326 13.949 13.949 0 01-.176-2.174c.376-.015.75-.045 1.123-.09a1 1 0 00-.236-1.986c-.298.035-.597.06-.897.075a33.35 33.35 0 01.536-3.26c.222-.95.494-1.884.81-2.646.157-.38.33-.717.518-.997.185-.276.353-.413.488-.503a1 1 0 00-.25-1.78z"
+                              clip-rule="evenodd"></path>
+                        </svg></div>
+                     <div><strong>Kelancaran Acara:</strong> Mohon bersama-sama menjaga ketertiban agar acara
+                        berlangsung khidmat & lancar.</div>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </section>
+
+      <!-- LOKASI SECTION -->
+      <section class="space-y-6">
+         <div class="text-center">
+            <h2 class="font-serif-custom text-2xl md:text-3xl font-bold mb-2 text-slate-800">Lokasi Acara</h2>
+            <p class="text-slate-500 text-sm font-semibold">Universitas Darma Persada</p>
+         </div>
+
+         <!-- Map & Address Card -->
+         <div
+            class="glass-card rounded-3xl overflow-hidden border border-white/10 hover:border-sage-500/20 transition-all duration-500 shadow-xl">
+            <!-- Embed Map -->
+            <div class="h-64 md:h-96 w-full relative">
+               <iframe class="absolute inset-0 w-full h-full border-0"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.2550775786694!2d106.92155437511818!3d-6.2300648937580965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698cb9fdf4455d%3A0x25ba1bc88e8121ea!2sUniversitas%20Darma%20Persada!5e0!3m2!1sid!2sid!4v1779133567227!5m2!1sid!2sid"
+                  allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <!-- Address info -->
+            <div
+               class="p-6 md:p-8 bg-white/60 backdrop-blur-sm border-t border-slate-200/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+               <div class="space-y-2">
+                  <h4 class="font-serif-custom font-bold text-lg text-sage-600">Auditorium Universitas Darma Persada
+                  </h4>
+                  <p class="text-slate-600 text-xs sm:text-sm max-w-md leading-relaxed font-normal">
+                     Jl. Radin Inten II No.8, RT.8/RW.8, Duren Sawit, Kec. Duren Sawit, Kota Jakarta Timur, Daerah
+                     Khusus Ibukota Jakarta 13440
+                  </p>
+               </div>
+               <a href="https://maps.app.goo.gl/Rnb2uRjaqJkckcpm8" target="_blank"
+                  class="w-full md:w-auto inline-flex items-center justify-center px-6 py-3 bg-sage-600 hover:bg-sage-500 rounded-2xl text-white text-sm font-semibold tracking-wide transition-all duration-300 whitespace-nowrap shadow-lg">
+                  <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg">
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                     </path>
+                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                  </svg>
+                  Petunjuk Arah
+               </a>
+            </div>
+         </div>
+      </section>
+
+      <!-- KOTAK SARAN SECTION -->
+      <section class="grid md:grid-cols-5 gap-8 items-start">
+
+         <!-- Form Kotak Saran (3 Columns) -->
+         <div class="glass-card rounded-3xl p-6 md:p-8 md:col-span-3 space-y-6 border border-slate-200/60 relative">
+            <div class="space-y-1">
+               <h3 class="font-serif-custom text-xl md:text-2xl font-bold text-sage-600">Kotak Saran & Pesan</h3>
+               <p class="text-xs text-slate-500 font-semibold">Isi formulir berikut untuk memberikan pesan, kesan, atau
+                  saran Anda.</p>
+            </div>
+
+            <!-- Toast alert inside Card -->
+            <div id="rsvp-toast" class="hidden p-4 rounded-2xl text-sm border font-medium"></div>
+
+            <form id="rsvp-form" class="space-y-4">
+               <!-- Honeypot anti-spam field -->
+               <input type="text" name="website" id="honeypot" class="hidden" style="display:none !important;"
+                  autocomplete="off">
+
+               <!-- Nama Siswa -->
+               <div class="space-y-1.5">
+                  <label for="nama" class="text-xs font-bold tracking-wider text-slate-500 uppercase">Nama
+                     Siswa</label>
+                  <input type="text" name="nama" id="nama" required placeholder="Masukan Nama Siswa"
+                     class="w-full bg-white/70 border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-sage-500 focus:ring-1 focus:ring-sage-500 transition-all text-slate-800">
+               </div>
+
+               <!-- Ucapan/Saran -->
+               <div class="space-y-1.5">
+                  <label for="ucapan" class="text-xs font-bold tracking-wider text-slate-500 uppercase">Pesan &
+                     Saran</label>
+                  <textarea name="ucapan" id="ucapan" rows="4" required
+                     placeholder="Tuliskan pesan, kesan, atau saran terbaik Anda..."
+                     class="w-full bg-white/70 border border-slate-200 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:border-sage-500 focus:ring-1 focus:ring-sage-500 transition-all text-slate-800 resize-none"></textarea>
+               </div>
+
+               <!-- Anti-Spam Math Puzzle -->
+               <div class="p-4 bg-white/40 border border-slate-200 rounded-2xl space-y-2">
+                  <label class="text-xs font-bold tracking-wider text-slate-500 uppercase block">Pertanyaan
+                     Keamanan</label>
+                  <div class="flex items-center gap-3">
+                     <span id="security-question-text"
+                        class="text-sm font-bold text-sage-600 bg-white/70 px-3 py-2 rounded-xl border border-slate-200">...</span>
+                     <span class="text-sm text-slate-500 font-bold">=</span>
+                     <input type="number" name="security_answer" id="security_answer" required placeholder="Jawaban"
+                        class="w-24 bg-white/70 border border-slate-200 rounded-2xl px-3 py-2 text-sm text-center focus:outline-none focus:border-sage-500 transition-all text-slate-800">
+                     <input type="hidden" name="security_expected" id="security-expected">
+                  </div>
+               </div>
+
+               <!-- Submit Button -->
+               <button type="submit" id="submit-btn"
+                  class="w-full inline-flex items-center justify-center py-4 bg-sage-600 hover:bg-sage-500 rounded-2xl text-white font-semibold text-sm tracking-wider uppercase transition-all duration-300 shadow-md">
+                  <span id="btn-text">Kirim Pesan / Saran</span>
+                  <!-- Spinner (hidden by default) -->
+                  <svg id="submit-spinner" class="hidden animate-spin ml-2 h-5 w-5 text-white" fill="none"
+                     viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                     </circle>
+                     <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                     </path>
+                  </svg>
+               </button>
+            </form>
+         </div>
+
+         <!-- Display Feed (2 Columns) -->
+         <div class="md:col-span-2 space-y-6">
+            <div class="flex items-center justify-between">
+               <h3 class="font-serif-custom text-xl font-bold text-sage-600">Daftar Pesan</h3>
+               <span id="rsvp-count"
+                  class="bg-sage-50 text-sage-600 text-xs px-2.5 py-1 rounded-full border border-sage-100 font-bold shadow-sm">0</span>
+            </div>
+
+            <!-- Feed Container -->
+            <div id="rsvp-feed"
+               class="space-y-4 max-h-[500px] overflow-y-auto pr-2 scrollbar-thin scrollbar-track-slate-900 scrollbar-thumb-slate-800">
+               <!-- Loading State -->
+               <div id="feed-loading" class="flex flex-col items-center justify-center py-10 space-y-3">
+                  <svg class="animate-spin h-8 w-8 text-sage-500" fill="none" viewBox="0 0 24 24"
+                     xmlns="http://www.w3.org/2000/svg">
+                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4">
+                     </circle>
+                     <path class="opacity-75" fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
+                     </path>
+                  </svg>
+                  <p class="text-xs text-slate-500 font-semibold">Memuat ucapan...</p>
+               </div>
+
+               <!-- Empty State -->
+               <div id="feed-empty"
+                  class="hidden text-center py-10 border border-slate-200 rounded-2xl bg-white/40 shadow-sm">
+                  <p class="text-sm text-slate-600 font-semibold">Belum ada pesan yang masuk.</p>
+                  <p class="text-xs text-slate-400 mt-1 font-medium">Jadilah yang pertama untuk mengirimkan saran!</p>
+               </div>
+
+               <!-- RSVP cards will be appended here dynamically -->
+            </div>
+         </div>
+      </section>
+
+      <!-- FOOTER -->
+      <footer class="text-center border-t border-slate-200/60 pt-8 text-slate-500 text-xs space-y-2 font-medium">
+         <p>© 2026. All Rights Reserved.</p>
+         <p>Angkatan V - Kreatif, Unggul, Berkarakter</p>
+      </footer>
+
+   </main>
+
+   <script src="assets/js/script.js"></script>
+</body>
+
+</html>
